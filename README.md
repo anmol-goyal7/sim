@@ -1,7 +1,7 @@
-# sim-basics
+# learning sim
 
-This is where I learn physics simulation with MuJoCo (Python first, C++ later).
+This is where I learn physics simulation with MuJoCo in C++.
 
-Stack: MuJoCo, Python, Arch Linux
+Stack: MuJoCo, C++
 
 Status: setting up
