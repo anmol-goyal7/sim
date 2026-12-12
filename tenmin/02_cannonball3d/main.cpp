@@ -23,12 +23,12 @@ int main() {
   camera.projection = CAMERA_PERSPECTIVE;
   Ball redball;
   redball.radius = 0.5;
-  redball.pos(0) = 5;
-  redball.pos(1) = 5;
-  redball.pos(2) = 5;
-  redball.vel(2) = 10;
-  redball.vel(0) = 10;
-  redball.vel(1) = 10;
+  redball.pos(0) = -8;
+  redball.pos(1) = 0.5;
+  redball.pos(2) = -8;
+  redball.vel(2) = 5;
+  redball.vel(0) = 9;
+  redball.vel(1) = 11;
 
   const double dt = 1.0 / 60.0;
   const Eigen::Vector3d gravity(0.0, -10.0, 0.0);
