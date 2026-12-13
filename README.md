@@ -4,11 +4,11 @@ This is where I learn physics simulation in C++: MuJoCo for robot models, and fr
 
 Stack: C++17, MuJoCo, raylib, Eigen, CMake, Arch Linux
 
-## Latest: 02 cannonball 3D
+## Latest: 03 billiards
 
-![cannonball 3D](media/02_cannonball3d.gif)
+![billiards](media/03_billiards.gif)
 
-The cannonball in 3D: gravity, symplectic Euler, and bounces off the floor and four walls of a 20 m box, with an orbiting camera.
+30 balls of random size bouncing off the walls and each other, with momentum conserved in every collision and a slider for the restitution (1 = perfectly elastic, 0 = fully inelastic).
 
 ## Simulations
 
@@ -16,6 +16,7 @@ The cannonball in 3D: gravity, symplectic Euler, and bounces off the floor and f
 |---|---|---|---|
 | 01 | Cannonball 2D | [tenmin/01_cannonball2d](tenmin/01_cannonball2d) | [mp4](media/01_cannonball2d.mp4) |
 | 02 | Cannonball 3D | [tenmin/02_cannonball3d](tenmin/02_cannonball3d) | [mp4](media/02_cannonball3d.mp4) |
+| 03 | Billiards | [tenmin/03_billiards](tenmin/03_billiards) | [mp4](media/03_billiards.mp4) |
 
 ## Layout
 
