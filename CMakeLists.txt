@@ -36,7 +36,8 @@ if(EMSCRIPTEN)
         # ASYNCIFY lets the plain while (!WindowShouldClose()) loops yield to the browser
         target_link_options(${name} PRIVATE
           -sUSE_GLFW=3 -sASYNCIFY -sALLOW_MEMORY_GROWTH=1
-          "--shell-file=${raylib_SOURCE_DIR}/src/minshell.html")
+          "--shell-file=${CMAKE_SOURCE_DIR}/scripts/web_shell.html")
+        set_target_properties(${name} PROPERTIES LINK_DEPENDS "${CMAKE_SOURCE_DIR}/scripts/web_shell.html")
       endif()
     endif()
   endforeach()
