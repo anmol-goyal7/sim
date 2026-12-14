@@ -10,7 +10,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Web build (emcmake, see scripts/build_web.sh): only the tenmin/ sims, as .html/.js/.wasm.
 # raylib is fetched and built for PLATFORM_WEB; Eigen is header-only, so it is just an include path.
-# MuJoCo is skipped. return() at the end leaves the native build below untouched.
+# return() at the end leaves the native build below untouched.
 if(EMSCRIPTEN)
   include(FetchContent)
   set(PLATFORM Web CACHE STRING "" FORCE)
@@ -44,24 +44,6 @@ if(EMSCRIPTEN)
   return()
 endif()
 
-# MuJoCo release extracted outside the repo (override with -DMUJOCO_DIR=...)
-set(MUJOCO_DIR "$ENV{HOME}/tools/mujoco" CACHE PATH "MuJoCo install directory")
-
-find_path(MUJOCO_INCLUDE_DIR mujoco/mujoco.h
-  PATHS "${MUJOCO_DIR}/include" NO_DEFAULT_PATH REQUIRED)
-find_library(MUJOCO_LIBRARY mujoco
-  PATHS "${MUJOCO_DIR}/lib" NO_DEFAULT_PATH REQUIRED)
-get_filename_component(MUJOCO_LIB_DIR "${MUJOCO_LIBRARY}" DIRECTORY)
-
-add_library(mujoco::mujoco SHARED IMPORTED)
-set_target_properties(mujoco::mujoco PROPERTIES
-  IMPORTED_LOCATION "${MUJOCO_LIBRARY}"
-  INTERFACE_INCLUDE_DIRECTORIES "${MUJOCO_INCLUDE_DIR}")
-
-# Embed the MuJoCo lib dir so binaries run without LD_LIBRARY_PATH
-set(CMAKE_BUILD_RPATH "${MUJOCO_LIB_DIR}")
-set(CMAKE_INSTALL_RPATH "${MUJOCO_LIB_DIR}")
-
 # Only build folders whose main.cpp is non-empty (empty = not started yet)
 function(has_main dir out)
   set(${out} FALSE PARENT_SCOPE)
@@ -72,17 +54,6 @@ function(has_main dir out)
     endif()
   endif()
 endfunction()
-
-# MuJoCo sims: one executable per sims/<name>/main.cpp
-file(GLOB SIM_DIRS LIST_DIRECTORIES true "${CMAKE_SOURCE_DIR}/sims/*")
-foreach(dir ${SIM_DIRS})
-  has_main("${dir}" ok)
-  if(ok)
-    get_filename_component(name "${dir}" NAME)
-    add_executable(${name} "${dir}/main.cpp")
-    target_link_libraries(${name} PRIVATE mujoco::mujoco)
-  endif()
-endforeach()
 
 # Ten Minute Physics, written from scratch: raylib draws, Eigen does vector math.
 # Targets are named tenmin_<episode>, e.g. tenmin_01_cannonball2d

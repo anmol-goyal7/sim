@@ -1,8 +1,8 @@
 # learning sim
 
-This is where I learn physics simulation in C++: MuJoCo for robot models, and from-scratch simulators following Matthias Müller's Ten Minute Physics.
+This is where I learn physics simulation in C++, writing simulators from scratch following Matthias Müller's Ten Minute Physics.
 
-Stack: C++17, MuJoCo, raylib, Eigen, CMake, Emscripten, Arch Linux
+Stack: C++17, raylib, Eigen, CMake, Emscripten, Arch Linux
 
 The Ten Minute Physics sims also run in the browser, compiled to WebAssembly: [anmol-goyal7.github.io/#demos](https://anmol-goyal7.github.io/#demos)
 
@@ -34,7 +34,7 @@ cmake --build build
 ./build/tenmin_03_billiards
 ```
 
-Needs MuJoCo in `~/tools/mujoco` (or `-DMUJOCO_DIR=...`), plus raylib and Eigen for `tenmin/` (`sudo pacman -S raylib eigen`).
+Needs raylib and Eigen (`sudo pacman -S raylib eigen`).
 
 Web, into `build-web/` (one `.html`, `.js` and `.wasm` per sim):
 
@@ -65,7 +65,6 @@ WINDOW="billiards 2d" scripts/record.sh 03_billiards 30
 ## Layout
 
 - `tenmin/` - Ten Minute Physics episodes, one folder each, written from scratch
-- `sims/` - MuJoCo sims
 - `media/` - a GIF and an MP4 of each simulation
 - `scripts/record.sh` - records a simulation into `media/` (60 fps MP4 ready to post, plus a GIF)
 - `scripts/build_web.sh` - builds the `tenmin/` sims for the browser into `build-web/`
